@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Meowish</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: pink;
+      flex-direction: column;
+      font-family: Arial, sans-serif;
+    }
+    .gif {
+      width: 150px;
+    }
+    #yesBtn, #noBtn {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #yesBtn {
+      background-color: green;
+      color: white;
+    }
+    #noBtn {
+      background-color: red;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h2>Can we tambay at Shalom on Monday?</h2>
+  <img src="https://media.tenor.com/14K2vQXyCjQAAAAi/cute.gif" class="gif"><br>
+  <button id="yesBtn">YES</button>
+  <button id="noBtn">NO</button>
+
+  <script>
+    var noBtn = document.getElementById("noBtn");
+    var yesBtn = document.getElementById("yesBtn");
+    var messages = ["Think again!", "Are you sure?", "Please say yes!", "Don't break my heart 😢"];
+    var messageIndex = 0;
+
+    noBtn.addEventListener("click", function() {
+      if (messageIndex < messages.length) {
+        noBtn.innerText = messages[messageIndex];
+        messageIndex++;
+      } else {
+        noBtn.style.display = "none";
+      }
+    });
+
+    yesBtn.addEventListener("click", function() {
+      document.body.innerHTML = `
+        <div style="text-align:center;">
+          <img src="https://media.tenor.com/vb2aQW0nVkkAAAAi/bear-cute.gif" class="gif"><br>
+          <h1>I LOVE YOU SO MUCH MY SWEET LITTLE CUTIE ❤️</h1>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
